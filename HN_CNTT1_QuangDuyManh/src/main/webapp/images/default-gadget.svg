@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Default gadget image">
+  <rect width="320" height="320" rx="32" fill="#eef3fb"/>
+  <rect x="88" y="42" width="144" height="236" rx="24" fill="#ffffff" stroke="#b9c7de" stroke-width="8"/>
+  <rect x="118" y="74" width="84" height="120" rx="10" fill="#d9e4f5"/>
+  <circle cx="160" cy="224" r="14" fill="#d9e4f5"/>
+  <rect x="136" y="96" width="48" height="10" rx="5" fill="#ffffff" opacity="0.85"/>
+  <rect x="112" y="256" width="96" height="8" rx="4" fill="#d9e4f5"/>
+  <text x="160" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#5b6b84">No image</text>
+</svg>
+

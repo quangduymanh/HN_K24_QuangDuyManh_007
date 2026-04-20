@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${gadget.id == null} ? 'Thêm mới tác phẩm' : 'Cập nhật tác phẩm'"></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; }
+        .container { max-width: 760px; margin: 0 auto; }
+        h1 { margin: 0 0 12px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .full-width { grid-column: 1 / -1; }
+        label { font-weight: bold; }
+        input[type="text"], input[type="number"], input[type="file"] {
+            padding: 6px 8px; border: 1px solid #999; width: 100%; box-sizing: border-box;
+        }
+        .field-error { color: #c00; font-size: 13px; min-height: 16px; }
+        .actions { display: flex; gap: 8px; margin-top: 12px; }
+        .btn, button, a.btn { border: 1px solid #999; padding: 6px 8px; cursor: pointer; text-decoration: none; display: inline-block; background: #fff; color: #000; }
+        .image-preview { width: 90px; height: 90px; object-fit: cover; border: 1px solid #ccc; }
+        .note { color: #555; font-size: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${gadget.id == null} ? 'Thêm mới tác phẩm' : 'Cập nhật tác phẩm'"></h1>
+
+    <form th:action="@{/gadgets/save}" th:object="${gadget}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{artImage}">
+
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="title">Title</label>
+                <input id="title" type="text" th:field="*{title}" placeholder="Ví dụ: Đêm đầy sao">
+                <div class="field-error" th:errors="*{title}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="artist">Tên họa sĩ</label>
+                <input id="artist" type="text" th:field="*{artist}" placeholder="Ví dụ: Quàng Duy Mạnh">
+                <div class="field-error" th:errors="*{artist}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Năm sáng tác</label>
+                <input id="year" type="number" min="0" step="1" th:field="*{year}" placeholder="1000">
+                <div class="field-error" th:errors="*{year}"></div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="imageFile">Ảnh sản phẩm (.jpg, .png)</label>
+                <input id="imageFile" type="file" th:field="*{imageFile}" accept=".jpg,.png,image/jpeg,image/png">
+                <div class="field-error" th:errors="*{imageFile}"></div>
+                <div class="note">Nếu không tải ảnh mới, hệ thống sẽ giữ ảnh cũ khi cập nhật hoặc hiển thị ảnh mặc định khi thêm mới.</div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Ảnh xem trước</label>
+                <img class="image-preview" th:src="@{${gadget.imageUrl}}" th:alt="${gadget.productName == null ? 'Ảnh mặc định' : gadget.productName}">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit" th:text="${gadget.id == null} ? 'Thêm mới' : 'Cập nhật'"></button>
+            <a class="btn btn-secondary" th:href="@{/gadgets}">Quay lại danh sách</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+

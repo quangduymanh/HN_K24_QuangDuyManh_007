@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Tranh</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; }
+        .container { max-width: 980px; margin: 0 auto; }
+        h1 { margin: 0 0 12px; }
+        .toolbar { margin-bottom: 12px; }
+        .search-form { margin-bottom: 8px; }
+        .search-form input, .btn, button { padding: 6px 8px; border: 1px solid #999; }
+        .btn, .btn-link, button { background: #fff; color: #000; text-decoration: none; cursor: pointer; }
+        .alert { padding: 6px 8px; margin-bottom: 8px; border: 1px solid #ccc; }
+        .alert-success { color: #0a5; }
+        .alert-error { color: #c00; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .thumbnail { width: 56px; height: 56px; object-fit: cover; border: 1px solid #ccc; }
+        .actions { display: flex; gap: 6px; }
+        .empty-row { text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Quản lý Tranh</h1>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="toolbar">
+        <form class="search-form" th:action="@{/gadgets}" method="get">
+            <input type="text" name="q" placeholder="Tìm theo tên tranh hoặc tác giả" th:value="${searchKeyword}">
+            <button class="btn btn-secondary" type="submit">Tìm kiếm</button>
+            <a class="btn btn-link btn-secondary" th:href="@{/gadgets}">Xóa lọc</a>
+        </form>
+        <a class="btn btn-primary" th:href="@{/gadgets/create}">Thêm mới tranh</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ảnh</th>
+            <th>Tên tranh</th>
+            <th>Tác giả</th>
+            <th>Năm</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(gadgets)}">
+            <td colspan="6" class="empty-row">Kho tranh hiện đang trống</td>
+        </tr>
+        <tr th:each="gadget : ${gadgets}">
+            <td th:text="${gadget.id}"></td>
+            <td>
+                <img class="thumbnail" th:src="@{${gadget.imageUrl}}" th:alt="${gadget.title}">
+            </td>
+            <td th:text="${gadget.title}"></td>
+            <td th:text="${gadget.artist}"></td>
+            <td class="quantity" th:text="${gadget.year}"></td>
+            <td>
+                <div class="actions">
+                    <a class="btn btn-edit" th:href="@{/gadgets/{id}/edit(id=${gadget.id})}">Sửa</a>
+                    <form th:action="@{/gadgets/{id}/delete(id=${gadget.id})}" method="post"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa tranh này không?');">
+                        <button class="btn btn-delete" type="submit">Xóa</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+
